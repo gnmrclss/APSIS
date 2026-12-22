@@ -14,7 +14,7 @@
 
 **Live:** hosted on GitHub Pages — link in the repo sidebar.
 
-Or download `apsis.html` and open it locally. That's the whole installation. No server, no build step, no backend — the data is baked in, so it works on a second monitor while the game has your GPU, and it works with the network off.
+Or download `index.html` and open it locally. That's the whole installation. No server, no build step, no backend — the data is baked in, so it works on a second monitor while the game has your GPU, and it works with the network off.
 
 The file is 1.5 MB but compresses to **254 KB** over HTTP, so it loads like a normal page and then never talks to a server again.
 
@@ -98,51 +98,9 @@ This matters more than feature lists, so it's stated in the app too.
 
 ---
 
-## Building from source
+## Hosting your own copy
 
-Using the tool needs nothing. Rebuilding it needs Python 3.10+ and Node (for the test suites).
-
-```
-scdata/
-├── extract2.py        # game dump  → dataset.json (ships, components, hardpoints)
-├── shapes.py          # 18 role silhouettes + role→family mapping
-├── city.py            # transit routes and shops
-├── build_tool4.py     # ship configurator
-├── build_mining.py    # mining terminal
-├── build_craft.py     # crafting terminal
-└── build_app.py       # merges everything into apsis.html
-```
-
-```bash
-python3 extract2.py       # needs ships.json + ship-items.json from the dump
-python3 build_tool4.py
-python3 build_mining.py
-python3 build_craft.py
-python3 build_app.py      # → apsis.html
-```
-
-The merge step namespaces each tool into an isolated module — they were written independently and share global names — then injects the shared datasets once instead of three times.
-
-### Deploying
-
-Everything is static. Drop `apsis.html` (rename to `index.html` if you want a bare URL), `preview.png` and `README.md` in the repo and GitHub Pages serves it as-is.
-
-One thing to set: `SITE_URL` at the top of `build_app.py`. It fills `og:url`, the canonical link and the absolute path to the preview image. Twitter/X and Facebook require absolute URLs for preview images; Discord and Slack resolve relative ones fine.
-
-```python
-SITE_URL = 'https://<user>.github.io/<repo>/'
-```
-
-### Tests
-
-Thirteen suites run against a real DOM (jsdom) plus a browser pass (Playwright) for layout and interaction. They've caught real bugs: labels that lost their input association, a function scoped out of reach of its own click handlers, a greedy regex eating half a file, IDs generated inside JS strings that never got prefixed.
-
-```bash
-node audit.js          # cross-dataset integrity
-node final_test.js     # navigation and section bridges
-node i18n_test.js      # translation across all 10 languages
-node check.py          # browser layout and interaction
-```
+Everything is static. Put index.html in a repo, turn on GitHub Pages and it's served as-is.
 
 ---
 
