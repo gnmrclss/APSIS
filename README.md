@@ -1,100 +1,61 @@
 # APSIS
 
-**A downloadable, online companion for Star Citizen Alpha 4.9 — mining, ships, crafting and getting around, in a single HTML file.**
+**A Star Citizen companion in a single HTML file: 3D galaxy and system maps, quantum routes, blueprint sources, mining, ships and crafting.**
 
-> An *apsis* is the point where an orbit reverses direction — the turn that sets up everything after it.
+![APSIS](preview.png)
 
-![Version](https://img.shields.io/badge/APSIS-1.0_·_Hurston-6fd3e8?style=flat-square)
-![Star Citizen](https://img.shields.io/badge/Star_Citizen-Alpha_4.9-ff8a3d?style=flat-square)
-![Game build](https://img.shields.io/badge/build-4.9.0--LIVE.12232306-6fd3e8?style=flat-square)
-![Single file](https://img.shields.io/badge/single_file-1.5_MB-58e0b8?style=flat-square)
-![Offline](https://img.shields.io/badge/offline-no_server_needed-58e0b8?style=flat-square)
-![Languages](https://img.shields.io/badge/languages-10-b98cff?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
+*This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners.*
 
-**Live:** hosted on GitHub Pages — link in the repo sidebar.
+**Live:** https://gnmrclss.github.io/APSIS/
 
-Or download `index.html` and open it locally. That's the whole installation. No server, no build step, no backend — the data is baked in, so it works on a second monitor while the game has your GPU, and it works with the network off.
+Or download `index.html` and open it. No server and no account. Everything works offline except the ship photos, which load from the Star Citizen Wiki.
 
-The file is 1.5 MB but compresses to **254 KB** over HTTP, so it loads like a normal page and then never talks to a server again.
+> **Patch 5.0:** the game files for 5.0 are not public yet. APSIS 2.0 runs on `4.10.3-LIVE.13165946`. Weapon damage, shields, new ships and Nyx I will change when the 5.0 data is out.
 
----
-
-## What's actually in it
+## What's in it
 
 | | |
 |---|---|
-| **307** ships and vehicles | every variant, with real hardpoints |
-| **7,602** hardpoints | including nested slots (mounts → guns, lasers → modules) |
-| **956** components | weapons, shields, power plants, coolers, quantum drives, mining gear |
-| **1,588** blueprints | crafting recipes across 25 item types |
-| **39** materials | signatures, instability, resistance, prices |
-| **33** locations | across Stanton (17), Pyro (12) and Nyx (4) |
-| **13** mining lasers · **27** modules · **6** gadgets | with their real modifier values |
-| **5** cities · **31** shops | transit routes and what's sold where |
-| **10** languages | 689 dictionary entries, 6,201 translations |
-| **254 KB** gzipped | loads once, then works offline |
+| **90** star systems | positions, factions, planets and 135 jump tunnels from the official ARK starmap |
+| **225** ships from up to 6 sides | real in-space shots, cut out live by your browser |
+| **3** playable systems in 3D | Stanton, Pyro and Nyx at their real coordinates |
+| **295** ships and vehicles | hardpoints, stats, in-game price and where to buy |
+| **1,619** blueprints | recipe, effect of material quality, and the contracts that give them |
+| **412** contracts | the ones that reward blueprints, with faction and required rank |
+| **39** materials | signature, instability, resistance, price, location |
 
----
+## Sections
 
-## The six sections
+- **Map.** Bright links are the jumps you can make from where you are; the rest stays in the background. Pick a material and see where it is, with travel time from where you are. Plan a quantum route in one system or across jump points. Switch to the galaxy to plan jumps between systems.
+- **Operations.** A crafting list that adds up materials and suggests the fewest stops, a blueprint hunt that ranks contracts by what you're missing, refinery and crafting timers with alerts, crew pay, and backup.
+- **Cockpit scanner** (`Alt+S`, or open `#scanner`). Type an RS signature on the numpad and read the ore from across the room. On Chrome and Edge it can float over the game.
+- **Voice commands** (`Alt+V`). Say or type "where is Quantainium", "take me to Levski", "timer 20 minutes" or an RS value. Speech recognition depends on the browser; typing always works.
+- **Ships.** The real ship, cut out of its photo and floating on a projection table. Drag to change side, switch to hologram, click a weapon to swap it. 67 more ships use the official photo.
+- **Compare.** Up to four real ships from the side, all at the same scale.
+- **Mining, Crafting, Cities.** Everything from 1.0, on newer data.
 
-### ⛏ Mining
-Seven tabs covering the whole loop:
+### Official 3D ship models
 
-- **Scanner** — type the RS value your ship reads and get the mineral plus how many nodes are in the cluster. Handles ambiguous readings and mixed clusters.
-- **Signatures** — a multiplier grid of every mineral × node count, searchable live. Built to sit on a second screen. Flags the **12 readings where two materials produce the identical number** and tells you how to tell them apart.
-- **Where** — pick one or several materials and see every location that has them, with each material's abundance shown per result. Sorts by coverage, total abundance, or expected rock value.
-- **Profitability** — locations ranked by what the *average rock you scan there* is actually worth, and a per-location cheat sheet of which signatures are worth stopping for.
-- **Rocks** — full composition of all 26 rock types including **inert material**, the filler the game never shows you. Plus a live evaluator: move the sliders to the percentages on your HUD and see how much of your hold is gravel.
-- **Loadout** — pick a target material and get the laser + module combination that suits its instability and resistance, with alternatives ranked and trade-offs visible.
-- **Refinery** — the nine refining methods compared, plus all 19 refinery locations.
+Download the [official Fan Kit](https://robertsspaceindustries.com/en/fankit) and accept its terms. In APSIS open any ship, choose **Modelli 3D** (**3D models** in English) and load the zip as it is. Its 14 models cover 50 ships: 14 exact matches and 36 variants with the same size in the game files, labelled as such.
 
-### 🚀 Ships
-Full configurator for all 307 hulls. Compatibility comes straight from the game files: if a component doesn't appear in a slot, it doesn't fit there. Nested slots work properly — gimbal mounts open to weapons, mining lasers open to their module bays, quantum drives open to jump drives.
+The models are not in this repo. They stay in each visitor's browser, and nothing is uploaded. Single GLB, OBJ, STL and CTM files work too.
 
-Each slot opens a **sortable comparison table** with the stats that matter for that component type, showing the delta against what you have equipped. Shields display their per-damage-type resistances, weapons show sustained DPS alongside burst.
+## Where the data comes from
 
-Every ship gets a scale schematic with hardpoint positions, a hangar class badge (S/M/L/XL), and a **shareable build code** you can paste to someone else.
+| Layer | Source |
+|---|---|
+| Ships, components, recipes, quality effects, contracts, positions, amenities | Game files, `4.10.3-LIVE.13165946`, via StarCitizenWiki/scunpacked-data |
+| Quantum travel times | Calculated from drive speed and acceleration. They match the reference times in the game data within half a second on 63 drives. Detours around planets, alignment and jump transit are not included |
+| Galaxy | Official ARK starmap, via api.star-citizen.wiki |
+| Material and ship prices | UEX, 22 Dec 2026 |
+| Component prices | UEX, 3 Aug 2026 |
+| Marketplace listings | UEX, 1 Aug 2026. A snapshot, with bait listings |
+| Abundance per location | SCMINER, patch 4.9 |
+| Refining methods | Star Citizen Wiki |
+| Ship photos | © Cloud Imperium, loaded from starcitizen.tools |
+| Planet surfaces, nebulae and dials | Drawn for APSIS |
 
-### 🔨 Crafting
-1,588 recipes searchable in both directions: from an item to what it needs, or from a material to everything it goes into. Every ingredient drills down to price per SCU and where it's mined. Material cost is computed from refined averages; market prices are included where available, with automatic flags on the listings that are obviously junk.
-
-### ⚖ Compare
-Up to four ships side by side across 26 rows, with the best value in each row highlighted and rows where everything is equal left neutral.
-
-### 🏙 Cities
-The part nobody documents well: **how to get from your bed to your ship.** Lorville, Area18, New Babbage, Orison and the space stations, each with its transit network drawn out and a step-by-step route colour-coded by transport type.
-
-The details that actually trip people up are in there — at the bottom of the Metro Center stairs in Lorville you turn *right*, at New Babbage you turn *left*, and you get off at the **first** stop. Plus what to do when the elevator won't respond or the train never comes.
-
-### 🔍 Global search
-`Ctrl+K` from anywhere. Searches ships, components, materials, recipes, locations and cities at once, and jumps you to the right panel with the right thing already selected.
-
----
-
-## Where the data comes from, and how much to trust it
-
-This matters more than feature lists, so it's stated in the app too.
-
-| Layer | Source | Confidence |
-|---|---|---|
-| Ships, hardpoints, compatibility, components, crafting recipes | Game files, build `4.9.0-LIVE.12232306` (StarCitizenWiki/scunpacked-data dump, 16 Jul 2026) | **Exact.** No estimation. |
-| RS signatures | `Game2.dcb` datamine | **Exact.** |
-| Location abundances | SCMINER, patch 4.9 | Community-sourced. May drift from live. |
-| Refining methods, hangar specs | Star Citizen Wiki | Community-sourced, verified. |
-| Material prices | UEX via SC DataHub, read 3 Aug 2026 | Refined sell averages. Stable enough for comparison. |
-| Marketplace prices | UEX Marketplace snapshot, 1 Aug 2026 | **A photograph, not a feed.** Player classifieds with bait listings. |
-| Loadout advisor scoring | Mine | A formula I wrote. Documented in the app. |
-| Ship silhouettes | Mine | 18 hand-drawn archetypes by role, scaled to real dimensions. **Not** traced hull profiles. |
-
-### Known limits, stated plainly
-
-- **No live prices.** Shop inventories aren't in the game files, and UEX's item API needs a personal token. If you have one, the price layer drops in on top of what's already here.
-- **No hull geometry.** The game files don't contain it, and tracing official renders would be reproducing CIG's artwork. The silhouettes are archetypes — you'll tell a fighter from a hauler, not a Cutlass from a Freelancer.
-- **Two ships have no dimensions** (Javelin, Argo MOTH). Sources disagree, so rather than invent them the schematic is disabled for those two and everything else still works.
-- **Ice pricing is uncertain.** The source only lists "Pressurized Ice" and the mapping isn't confirmed, so the conservative figure was kept.
-- **Long-form documentation stays in Italian** when you switch language. The interface, labels, results, city routes and shop entries are all translated; the methodology essays inside the collapsible blocks are not, and the app says so.
+3D by [three.js](https://threejs.org) (MIT). Type: Saira and Sofia Sans (OFL).
 
 ---
 
@@ -131,3 +92,7 @@ Corrections to the data are the most useful thing — especially abundance figur
 MIT. APSIS is an unofficial tool, not affiliated with Cloud Imperium Games. Star Citizen® is a trademark of Cloud Imperium Rights LLC.
 
 *gnmrclss*
+
+## Trademarks
+
+This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.
